@@ -80,6 +80,14 @@ export default function Projects() {
     
     // Personal Projects
     {
+      id: 'bedsenseai',
+      title: 'BedSense AI – Clinical Bed-Monitoring System',
+      category: 'personal',
+      tech: ['YOLO11', 'YOLO-Pose', 'ByteTrack', 'LangGraph', 'Qwen 2.5-VL', 'Ollama', 'PyTorch'],
+      description: 'Autonomous clinical bed-monitoring system combining YOLO-World bed calibration, YOLO-Pose tracking, and a 5-layer biomechanical evidence engine. Features a LangGraph agent with local Qwen2.5-VL visual inspection, real-time state machine (100% bed-exit precision/recall), and multi-artifact export.',
+      link: 'https://github.com/NightKing-V/BedSenseAI',
+    },
+    {
       id: 'reportingdashboard',
       title: 'Weekly Report Generator & Team Dashboard',
       category: 'personal',

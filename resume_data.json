@@ -119,6 +119,11 @@
     ],
     "personal": [
       {
+        "name": "BedSense AI – Clinical Bed-Monitoring System",
+        "technologies": "YOLO11, YOLO-World, YOLO-Pose, ByteTrack, LangGraph, Qwen 2.5-VL, Ollama, PyTorch",
+        "description": "Architected an autonomous clinical bed-monitoring vision and agentic AI system with 5-layers combining YOLO-World bed calibration, YOLO-Pose (17 keypoints), and a biomechanical evidence engine. Integrated LangGraph with local Qwen2.5-VL via Ollama for ambiguous transition reasoning, achieving 100% bed-exit precision/recall and 3.9s duration error on clinical benchmark datasets."
+      },
+      {
         "name": "Accordo.ai - Music Analysis Platform",
         "technologies": "TensorFlow, RNN, Bi-LSTM, Flutter, FastAPI, Celery, Redis, MongoDB, TensorFlow Serving, GCP, MinIO S3",
         "description": "Developed an intelligent system that performs musical analysis on audio for musicians. The project explored advanced deep learning techniques, including Bi-LSTM networks and time-frequency feature extraction, trained on real-world music datasets and achieved +80% accuracy. Focused on research and development of robust music information retrieval (MIR) model, with a practical Implementation using FastAPI, MongoDB, and TensorFlow Serving with a Flutter-based mobile UI for real-time analysis and playback integration. Deployed using a CI/CD pipeline to GCP."

@@ -24,6 +24,10 @@ export default function ProjectDetail({ projectId }) {
   const [isPortrait, setIsPortrait] = useState(false);
   const project = projectsData[projectId];
 
+  const screenshots = project?.screenshots || [];
+  const hasScreenshots = screenshots.length > 0;
+  const hasVideo = Boolean(project?.video);
+
   // Scroll to top when loading a project or switching screenshot
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -48,12 +52,14 @@ export default function ProjectDetail({ projectId }) {
 
   const handlePrevImage = (e) => {
     e.stopPropagation();
-    setActiveImageIndex((prev) => (prev === 0 ? project.screenshots.length - 1 : prev - 1));
+    if (!hasScreenshots) return;
+    setActiveImageIndex((prev) => (prev === 0 ? screenshots.length - 1 : prev - 1));
   };
 
   const handleNextImage = (e) => {
     e.stopPropagation();
-    setActiveImageIndex((prev) => (prev === project.screenshots.length - 1 ? 0 : prev + 1));
+    if (!hasScreenshots) return;
+    setActiveImageIndex((prev) => (prev === screenshots.length - 1 ? 0 : prev + 1));
   };
 
   const isWork = project.category === 'work';
@@ -128,79 +134,109 @@ export default function ProjectDetail({ projectId }) {
 
             <div style={styles.divider}></div>
 
-            {/* Project Screenshot Showcase (Immediately after title) */}
-            <div style={styles.galleryContainer}>
-              <div 
-                style={{
-                  ...styles.mainImageWrapper,
-                  aspectRatio: isPortrait ? '10/16' : '16/9',
-                  maxWidth: isPortrait ? '380px' : '100%',
-                }} 
-                onClick={() => setIsLightboxOpen(true)}
-              >
-                <img 
-                  src={project.screenshots[activeImageIndex]} 
-                  alt={`${project.title} Screenshot ${activeImageIndex + 1}`} 
-                  style={styles.mainImage}
-                  onLoad={(e) => {
-                    if (e.target.naturalHeight > e.target.naturalWidth) {
-                      setIsPortrait(true);
-                    }
-                  }}
-                />
-                
-                {/* Visual overlays */}
-                <div style={styles.imageOverlay}></div>
-                
-                {/* Lightbox button overlay */}
-                <div className="image-hover-action" style={styles.hoverActionOverlay}>
-                  <Maximize2 size={24} style={{ color: '#fff', marginBottom: '8px' }} />
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#fff' }}>CLICK TO EXPAND SCREENSHOT</span>
+            {/* Video Showcase (if available) */}
+            {hasVideo && (
+              <div style={styles.videoShowcaseContainer}>
+                <div style={styles.mediaLabelWrapper}>
+                  <span style={{ ...styles.mediaLabel, color: accentColor, borderColor: accentColor }}>
+                    VIDEO DEMONSTRATION // SYSTEM OVERVIEW
+                  </span>
                 </div>
-
-                {/* Left/Right controls if multiple images */}
-                {project.screenshots.length > 1 && (
-                  <>
-                    <button onClick={handlePrevImage} style={{ ...styles.navArrowBtn, left: '15px' }} aria-label="Previous image">
-                      <ChevronLeft size={20} />
-                    </button>
-                    <button onClick={handleNextImage} style={{ ...styles.navArrowBtn, right: '15px' }} aria-label="Next image">
-                      <ChevronRight size={20} />
-                    </button>
-                  </>
-                )}
-                
-                {/* Image counter indicator */}
-                <div style={styles.imageCounter}>
-                  {activeImageIndex + 1} / {project.screenshots.length}
+                <div 
+                  style={{
+                    ...styles.videoWrapper,
+                    borderColor: isWork ? 'rgba(255, 0, 127, 0.3)' : 'rgba(0, 255, 255, 0.3)',
+                    boxShadow: isWork ? '0 0 25px rgba(255, 0, 127, 0.15)' : '0 0 25px rgba(0, 255, 255, 0.15)',
+                  }}
+                >
+                  <video 
+                    controls 
+                    preload="metadata" 
+                    playsInline
+                    style={styles.videoPlayer}
+                  >
+                    <source src={project.video} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
                 </div>
               </div>
+            )}
 
-              {/* Thumbnails list if multiple screenshots */}
-              {project.screenshots.length > 1 && (
-                <div style={styles.thumbnailsContainer}>
-                  {project.screenshots.map((shot, idx) => (
-                    <button 
-                      key={idx}
-                      onClick={() => setActiveImageIndex(idx)}
-                      style={{
-                        ...styles.thumbnailBtn,
-                        borderColor: activeImageIndex === idx ? accentColor : 'rgba(255, 255, 255, 0.1)',
-                        boxShadow: activeImageIndex === idx ? `0 0 10px ${accentColor}` : 'none',
-                      }}
-                    >
-                      <img 
-                        src={shot} 
-                        alt={`Thumbnail ${idx + 1}`} 
-                        style={styles.thumbnailImg}
-                      />
-                    </button>
-                  ))}
+            {/* Project Screenshot Showcase (Immediately after title/video) */}
+            {hasScreenshots && (
+              <div style={{ ...styles.galleryContainer, marginTop: hasVideo ? '2rem' : '0' }}>
+                <div 
+                  style={{
+                    ...styles.mainImageWrapper,
+                    aspectRatio: isPortrait ? '10/16' : '16/9',
+                    maxWidth: isPortrait ? '380px' : '100%',
+                  }} 
+                  onClick={() => setIsLightboxOpen(true)}
+                >
+                  <img 
+                    src={screenshots[activeImageIndex]} 
+                    alt={`${project.title} Screenshot ${activeImageIndex + 1}`} 
+                    style={styles.mainImage}
+                    onLoad={(e) => {
+                      if (e.target.naturalHeight > e.target.naturalWidth) {
+                        setIsPortrait(true);
+                      }
+                    }}
+                  />
+                  
+                  {/* Visual overlays */}
+                  <div style={styles.imageOverlay}></div>
+                  
+                  {/* Lightbox button overlay */}
+                  <div className="image-hover-action" style={styles.hoverActionOverlay}>
+                    <Maximize2 size={24} style={{ color: '#fff', marginBottom: '8px' }} />
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#fff' }}>CLICK TO EXPAND SCREENSHOT</span>
+                  </div>
+
+                  {/* Left/Right controls if multiple images */}
+                  {screenshots.length > 1 && (
+                    <>
+                      <button onClick={handlePrevImage} style={{ ...styles.navArrowBtn, left: '15px' }} aria-label="Previous image">
+                        <ChevronLeft size={20} />
+                      </button>
+                      <button onClick={handleNextImage} style={{ ...styles.navArrowBtn, right: '15px' }} aria-label="Next image">
+                        <ChevronRight size={20} />
+                      </button>
+                    </>
+                  )}
+                  
+                  {/* Image counter indicator */}
+                  <div style={styles.imageCounter}>
+                    {activeImageIndex + 1} / {screenshots.length}
+                  </div>
                 </div>
-              )}
-            </div>
 
-            <div style={styles.divider}></div>
+                {/* Thumbnails list if multiple screenshots */}
+                {screenshots.length > 1 && (
+                  <div style={styles.thumbnailsContainer}>
+                    {screenshots.map((shot, idx) => (
+                      <button 
+                        key={idx}
+                        onClick={() => setActiveImageIndex(idx)}
+                        style={{
+                          ...styles.thumbnailBtn,
+                          borderColor: activeImageIndex === idx ? accentColor : 'rgba(255, 255, 255, 0.1)',
+                          boxShadow: activeImageIndex === idx ? `0 0 10px ${accentColor}` : 'none',
+                        }}
+                      >
+                        <img 
+                          src={shot} 
+                          alt={`Thumbnail ${idx + 1}`} 
+                          style={styles.thumbnailImg}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {(hasVideo || hasScreenshots) && <div style={styles.divider}></div>}
 
             {/* Overview (Rendered after screenshots) */}
             <h3 style={styles.sectionSubTitle}>OVERVIEW</h3>
@@ -271,18 +307,18 @@ export default function ProjectDetail({ projectId }) {
       </div>
 
       {/* Lightbox Modal */}
-      {isLightboxOpen && (
+      {isLightboxOpen && hasScreenshots && (
         <div style={styles.lightboxOverlay} onClick={() => setIsLightboxOpen(false)}>
           <div style={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
             <button style={styles.closeBtn} onClick={() => setIsLightboxOpen(false)}>
               <X size={24} />
             </button>
             <img 
-              src={project.screenshots[activeImageIndex]} 
+              src={screenshots[activeImageIndex]} 
               alt={project.title} 
               style={styles.lightboxImage}
             />
-            {project.screenshots.length > 1 && (
+            {screenshots.length > 1 && (
               <>
                 <button onClick={handlePrevImage} style={{ ...styles.lightboxArrow, left: '20px' }}>
                   <ChevronLeft size={32} />
@@ -363,6 +399,48 @@ const styles = {
     height: '1px',
     background: 'linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%)',
     margin: '2rem 0',
+  },
+  videoShowcaseContainer: {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginBottom: '1.5rem',
+  },
+  mediaLabelWrapper: {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'flex-start',
+    marginBottom: '0.75rem',
+  },
+  mediaLabel: {
+    fontFamily: 'var(--font-mono)',
+    fontSize: '0.75rem',
+    letterSpacing: '1.5px',
+    border: '1px solid',
+    padding: '0.25rem 0.65rem',
+    borderRadius: '4px',
+    background: 'rgba(0, 0, 0, 0.5)',
+    fontWeight: '600',
+  },
+  videoWrapper: {
+    position: 'relative',
+    width: '100%',
+    borderRadius: '8px',
+    overflow: 'hidden',
+    background: '#040508',
+    border: '1px solid',
+    aspectRatio: '16/9',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  videoPlayer: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'contain',
+    display: 'block',
+    outline: 'none',
   },
   galleryContainer: {
     display: 'flex',

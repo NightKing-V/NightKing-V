@@ -154,6 +154,38 @@
       "/images/projects/fashionhub/image.png"
     ]
   },
+  "bedsenseai": {
+    "title": "BedSense AI – Clinical Bed-Monitoring System",
+    "category": "personal",
+    "role": "AI/ML Engineer & Computer Vision Architect",
+    "company": "Personal Project",
+    "timeline": "October 2026",
+    "github": "https://github.com/NightKing-V/BedSenseAI",
+    "video": "/videos/projects/Bedsenseai/BedSense AI Presentation.mp4",
+    "tech": [
+      "YOLO11",
+      "YOLO-World",
+      "YOLO-Pose",
+      "PyTorch",
+      "OpenCV",
+      "ByteTrack",
+      "LangGraph",
+      "LangChain",
+      "Qwen 2.5",
+      "Qwen 2.5-VL",
+      "Ollama"
+    ],
+    "description": "BedSense AI is an end-to-end intelligent computer vision and agentic reasoning system engineered for continuous, non-invasive clinical monitoring of elderly residents around hospital and care beds. Built with a 5-layer architecture, the system auto-calibrates bed perimeters using YOLO-World open-vocabulary prompts, tracks residents via YOLO-Pose (17 keypoints) with ByteTrack, and evaluates planar joint kinematics (hip/knee flexion angles) alongside mattress affinity in real time. For edge cases and ambiguous posture transitions, an integrated LangGraph agent orchestrates multimodal reasoning using local Qwen2.5 and Qwen2.5-VL models via Ollama. Evaluated against ground-truth clinical benchmarks, the platform achieves 100% bed-exit precision and recall, under 4s mean duration error, and automatically dispatches clinical policy decisions (NORMAL / MONITOR / ALERT) paired with annotated MP4 visual feeds and structured clinical JSON telemetry.",
+    "deliverables": [
+      "Architected a 5-layer clinical perception architecture spanning YOLO-World/YOLO-Pose vision, kinematic evidence accumulation, dynamic state smoothing, agentic reasoning, and clinical policy enforcement.",
+      "Formulated multi-joint kinematic estimators measuring hip/knee flexion angles, trunk aspect ratios, velocity vectors, and mattress surface affinity to classify 6 canonical activity states (Lying, Sitting on/off Bed, Standing, Walking, Unknown).",
+      "Integrated a LangGraph StateGraph agent connected to local Qwen2.5:3b and Qwen2.5-VL models via Ollama to perform on-demand keyframe visual inspection during occluded or ambiguous bed transfers.",
+      "Implemented asymmetric streaming smoothing (200ms unknown exit / 300ms intra-bed switch) and 500ms transient blip absorption to eliminate posture flicker and reliably detect bed-exit, bed-return, and missing resident events.",
+      "Achieved 100% Bed-Exit Precision & Recall and a Mean Absolute Duration Error of 3.9s across clinical ground-truth benchmark datasets (sample1 & sample2).",
+      "Engineered a modular, GPU-accelerated PyTorch/CUDA runtime pipeline with centralized YAML configuration, automated PyTest test suite (44+ tests), and multi-artifact exporters (annotated video, clinical timeline/events JSONs, and 34-column telemetry CSV)."
+    ],
+    "screenshots": []
+  },
   "reportingdashboard": {
     "title": "Weekly Report Generator & Team Dashboard",
     "category": "personal",
