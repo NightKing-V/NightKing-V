@@ -87,7 +87,7 @@ export default function About() {
             </div>
 
             <p style={styles.bio}>
-              Currently developing AI systems at <strong>Newnop Co.</strong> and <strong>WaveSkill</strong>, with a focus on <strong>Agentic AI</strong>, <strong>AI Governance &amp; Security</strong>, and <strong>Edge AI</strong>, alongside Deep Learning, Machine Learning, and scalable infrastructure. Dual-degree background in <strong>Computer Science (First Class Honours)</strong> and <strong>Information Systems (4th Year)</strong> provides both technical depth in AI/ML and a business systems perspective. Published a research paper and Open Source package for community. Passionate about transforming complex AI innovations into deployed solutions that deliver measurable real-world impact.
+              Currently developing AI systems at <strong>Newnop</strong> and <strong>WaveSkill</strong>, with a focus on <strong>Agentic AI</strong>, <strong>AI Governance &amp; Security</strong>, and <strong>Edge AI</strong>, alongside Deep Learning, Machine Learning, and scalable infrastructure. Dual-degree background in <strong>Computer Science (First Class Honours)</strong> and <strong>Information Systems (4th Year)</strong> provides both technical depth in AI/ML and a business systems perspective. Published a research paper and Open Source package for community. Passionate about transforming complex AI innovations into deployed solutions that deliver measurable real-world impact.
             </p>
 
             <div style={styles.detailsGrid}>

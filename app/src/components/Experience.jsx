@@ -1,5 +1,22 @@
 import { useState } from 'react';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, Globe } from 'lucide-react';
+
+const LinkedInIcon = ({ size = 15 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
 
 export default function Experience() {
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -7,9 +24,11 @@ export default function Experience() {
   const experiences = [
     {
       role: 'Associate AI/ML Engineer',
-      company: 'Newnop Co.',
+      company: 'Newnop',
       duration: 'October 2026 - Present',
       location: 'South Korea / Sri Lanka',
+      website: 'https://www.newnop.com/',
+      linkedin: 'https://www.linkedin.com/company/newnop/',
       details: [
         'Designing and developing production AI/ML solutions, agentic workflows, and scalable machine learning systems.',
       ],
@@ -20,6 +39,8 @@ export default function Experience() {
       company: 'WaveSkill Pvt. Ltd.',
       duration: 'December 2025 - Present',
       location: 'Sri Lanka',
+      website: 'https://waveskill.com/',
+      linkedin: 'https://www.linkedin.com/company/waveskill/',
       details: [
         'Designed and Engineered the AI-powered financial document extraction pipeline with computer vision models and helper agents to extract financial data from company statements.',
         'Developed the fundamental analysis engine for the Stock Market API to give users stats and AI-powered insights on companies regarding their financial positions.',
@@ -33,6 +54,8 @@ export default function Experience() {
       company: 'AiRentoSoft Pvt. Ltd.',
       duration: 'March 2026 - September 2026',
       location: 'Sri Lanka (6 Months)',
+      website: 'https://airentosoft.com/',
+      linkedin: 'https://www.linkedin.com/company/airentosoft/',
       details: [
         'Developed a vehicle damage detection system with DL models, API and Mobile app.',
         'Collaborated in further developing the AiRentoSoft System which includes the Web app, Mobile app, Reservations Plugin and AI Caller Agent.',
@@ -46,6 +69,8 @@ export default function Experience() {
       company: 'Residue Solutions Pvt. Ltd.',
       duration: 'September 2025 - February 2026',
       location: 'Sri Lanka (6 Months)',
+      website: 'https://residuesolution.io',
+      linkedin: 'https://www.linkedin.com/company/residuesolutions/',
       details: [
         'Engineered an AI-powered shopping assistant (FashionHub.ai) for customers to get assistance on product search, Virtual Try-On, Cart management, Payment assistance, QnA and Size matching.',
         'Leader of the AI/ML Intern team of five, providing technical guidance on project architecture, code reviews, and implementation strategies and regular meetings to ensure milestones were met.',
@@ -58,6 +83,8 @@ export default function Experience() {
       company: 'Mercantile Investments FPLC',
       duration: '2022',
       location: 'Sri Lanka (3 Months)',
+      website: 'https://www.mi.com.lk/',
+      linkedin: 'https://www.linkedin.com/company/mercantileinvestments/',
       details: [
         'Assisted in hardware, network maintenance and repairs, significantly reducing issues for users through proactive diagnostics and component-level troubleshooting. Resolved technical queries in Help Desk support, providing rapid software, OS, and peripheral solutions for diverse end-user requirements.',
       ],
@@ -134,10 +161,41 @@ export default function Experience() {
                   <div className="scanline"></div>
                   
                   <div style={styles.cardHeader}>
-                    <Briefcase size={18} style={{ color: exp.color, marginRight: '10px' }} />
-                    <div>
-                      <h3 style={styles.roleTitle}>{exp.role}</h3>
-                      <h4 style={{ ...styles.companyName, color: exp.color }}>{exp.company}</h4>
+                    <div style={styles.cardHeaderLeft}>
+                      <Briefcase size={18} style={{ color: exp.color, marginRight: '10px', flexShrink: 0, marginTop: '3px' }} />
+                      <div>
+                        <h3 style={styles.roleTitle}>{exp.role}</h3>
+                        <h4 style={{ ...styles.companyName, color: exp.color }}>{exp.company}</h4>
+                      </div>
+                    </div>
+
+                    <div style={styles.cardLinks}>
+                      {exp.website && (
+                        <a
+                          href={exp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="exp-link-btn"
+                          style={{ ...styles.linkBtn, '--btn-accent': exp.color }}
+                          title={`${exp.company} Website`}
+                          aria-label={`Visit ${exp.company} Website`}
+                        >
+                          <Globe size={15} />
+                        </a>
+                      )}
+                      {exp.linkedin && (
+                        <a
+                          href={exp.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="exp-link-btn"
+                          style={{ ...styles.linkBtn, '--btn-accent': exp.color }}
+                          title={`${exp.company} LinkedIn`}
+                          aria-label={`Visit ${exp.company} LinkedIn`}
+                        >
+                          <LinkedInIcon size={15} />
+                        </a>
+                      )}
                     </div>
                   </div>
 
@@ -235,7 +293,32 @@ const styles = {
   cardHeader: {
     display: 'flex',
     alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: '0.75rem',
     marginBottom: '0.75rem',
+  },
+  cardHeaderLeft: {
+    display: 'flex',
+    alignItems: 'flex-start',
+  },
+  cardLinks: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.45rem',
+    flexShrink: 0,
+  },
+  linkBtn: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '30px',
+    height: '30px',
+    borderRadius: '8px',
+    background: 'rgba(255, 255, 255, 0.04)',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    color: 'var(--text-muted)',
+    textDecoration: 'none',
+    transition: 'all 0.25s ease',
   },
   roleTitle: {
     fontSize: '1.2rem',
@@ -282,6 +365,13 @@ const styles = {
 
 // Add responsive stylesheet adjustments for single-column timelines on mobile using explicit classes
 const responsiveTimelineCSS = `
+.exp-link-btn:hover {
+  color: var(--btn-accent, var(--neon-cyan)) !important;
+  border-color: var(--btn-accent, var(--neon-cyan)) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 0 10px var(--btn-accent, var(--neon-cyan));
+  transform: translateY(-1px);
+}
 @media (max-width: 991px) {
   .timeline-item {
     width: 100% !important;

@@ -8,7 +8,7 @@
 
 ## 🚀 About Me
 
-Currently developing AI systems at **Newnop Co.** and **WaveSkill**, with a focus on **Agentic AI**, **AI Governance & Security**, and **Edge AI**, alongside Deep Learning, Machine Learning, and scalable infrastructure. 
+Currently developing AI systems at **[Newnop](https://www.newnop.com/)** and **WaveSkill**, with a focus on **Agentic AI**, **AI Governance & Security**, and **Edge AI**, alongside Deep Learning, Machine Learning, and scalable infrastructure. 
 
 My dual-degree background in **Computer Science (First Class Honours)** and **Information Systems (4th Year)** provides both technical depth in AI/ML and a business systems perspective. Having published a research paper and an open-source package for the community, I am passionate about transforming complex AI innovations into deployed solutions that deliver measurable real-world impact.
 
@@ -108,7 +108,7 @@ My dual-degree background in **Computer Science (First Class Honours)** and **In
 
 ## 💼 Professional Experience
 
-**Associate AI/ML Engineer** @ [Newnop Co.](https://newnop.com) *(October 2026 - Present)*
+**Associate AI/ML Engineer** @ [Newnop](https://www.newnop.com/) *(October 2026 - Present)*
 - Designing and developing production AI/ML solutions, agentic workflows, and scalable machine learning systems.
 
 **AI/ML Engineer - Freelance** @ [WaveSkill Pvt. Ltd.](https://github.com/NightKing-V/) *(December 2025 - Present)*
