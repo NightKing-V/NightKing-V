@@ -8,11 +8,11 @@
 
 ## 🚀 About Me
 
-Currently developing AI systems at **WaveSkill** and **AiRentoSoft**, with expertise spanning Agentic Systems, Deep Learning, Machine Learning, and scalable infrastructure. 
+Currently developing AI systems at **Newnop Co.** and **WaveSkill**, with a focus on **Agentic AI**, **AI Governance & Security**, and **Edge AI**, alongside Deep Learning, Machine Learning, and scalable infrastructure. 
 
 My dual-degree background in **Computer Science (First Class Honours)** and **Information Systems (4th Year)** provides both technical depth in AI/ML and a business systems perspective. Having published a research paper and an open-source package for the community, I am passionate about transforming complex AI innovations into deployed solutions that deliver measurable real-world impact.
 
-- 🔬 **Research Focus**: RAG Systems, Agentic AI, AI Automation, ML/DL with Mathematical Optimization, NLP & LLMs in Sinhala Machine Translation
+- 🔬 **Current Focus**: Agentic AI, AI Governance & Security, Edge AI
 - 🎵 **Fun Fact**: I'm also a bassist and a professional musician when not coding!
 
 <br>
@@ -107,6 +107,9 @@ My dual-degree background in **Computer Science (First Class Honours)** and **In
 <br>
 
 ## 💼 Professional Experience
+
+**Associate AI/ML Engineer** @ [Newnop Co.](https://newnop.com) *(October 2026 - Present)*
+- Designing and developing production AI/ML solutions, agentic workflows, and scalable machine learning systems.
 
 **AI/ML Engineer - Freelance** @ [WaveSkill Pvt. Ltd.](https://github.com/NightKing-V/) *(December 2025 - Present)*
 - Designed and engineered the AI-powered financial document extraction pipeline with computer vision models and helper agents to extract financial data from company statements.

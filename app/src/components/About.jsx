@@ -87,14 +87,14 @@ export default function About() {
             </div>
 
             <p style={styles.bio}>
-              Currently developing AI systems at <strong>WaveSkill</strong> and <strong>AiRentoSoft</strong>, with expertise spanning Agentic Systems, Deep Learning, Machine Learning, and scalable infrastructure. Dual-degree background in <strong>Computer Science (First Class Honours)</strong> and <strong>Information Systems (4th Year)</strong> provides both technical depth in AI/ML and a business systems perspective. Published a research paper and Open Source package for community. Passionate about transforming complex AI innovations into deployed solutions that deliver measurable real-world impact.
+              Currently developing AI systems at <strong>Newnop Co.</strong> and <strong>WaveSkill</strong>, with a focus on <strong>Agentic AI</strong>, <strong>AI Governance &amp; Security</strong>, and <strong>Edge AI</strong>, alongside Deep Learning, Machine Learning, and scalable infrastructure. Dual-degree background in <strong>Computer Science (First Class Honours)</strong> and <strong>Information Systems (4th Year)</strong> provides both technical depth in AI/ML and a business systems perspective. Published a research paper and Open Source package for community. Passionate about transforming complex AI innovations into deployed solutions that deliver measurable real-world impact.
             </p>
 
             <div style={styles.detailsGrid}>
               <div className="glass-card" style={styles.detailCard}>
-                <h3 style={styles.detailTitle}>🔬 Research Focus</h3>
+                <h3 style={styles.detailTitle}>🔬 Current Focus</h3>
                 <p style={styles.detailText}>
-                  RAG Systems, Agentic AI, AI Automation, ML/DL with Mathematical Optimization, and Sinhala Machine Translation.
+                  Agentic AI, AI Governance &amp; Security, and Edge AI.
                 </p>
               </div>
               <div className="glass-card" style={{ ...styles.detailCard, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderLeft: '3px solid var(--neon-pink)' }}>

@@ -6,6 +6,16 @@ export default function Experience() {
 
   const experiences = [
     {
+      role: 'Associate AI/ML Engineer',
+      company: 'Newnop Co.',
+      duration: 'October 2026 - Present',
+      location: 'South Korea / Sri Lanka',
+      details: [
+        'Designing and developing production AI/ML solutions, agentic workflows, and scalable machine learning systems.',
+      ],
+      color: 'var(--neon-cyan)',
+    },
+    {
       role: 'AI/ML Engineer - Freelance',
       company: 'WaveSkill Pvt. Ltd.',
       duration: 'December 2025 - Present',
@@ -16,7 +26,7 @@ export default function Experience() {
         'Developed an Agentic Shopping assistant for Baby Care products e-commerce website (TOGO).',
         'Developed a TTS dataset and trained a VITS Model for Sinhala.',
       ],
-      color: 'var(--neon-cyan)',
+      color: 'var(--neon-blue)',
     },
     {
       role: 'AI/ML Engineer - Intern',
