@@ -10,7 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@jannchie/pixi-live2d-display": "^1.4.0",
     "lucide-react": "^1.28.0",
+    "pixi.js": "^8.23.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "three": "^0.185.1"
