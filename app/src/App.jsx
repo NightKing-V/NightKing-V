@@ -11,7 +11,6 @@ import Contact from './components/Contact';
 import ProjectDetail from './components/ProjectDetail';
 import MusicGallery from './components/MusicGallery';
 import AnitaAssistant from './components/AnitaAssistant';
-import AnitaProceduralPreview from './components/AnitaProceduralPreview';
 
 export default function App() {
   const [currentHash, setCurrentHash] = useState(window.location.hash);
@@ -27,7 +26,6 @@ export default function App() {
   const isProjectDetail = currentHash.startsWith('#/project/');
   const projectId = isProjectDetail ? currentHash.replace('#/project/', '') : null;
   const isMusicGallery = currentHash === '#/music';
-  const isAnitaPreview = currentHash === '#/anita-preview';
 
   return (
     <div style={styles.appContainer}>
@@ -46,8 +44,6 @@ export default function App() {
           <ProjectDetail projectId={projectId} />
         ) : isMusicGallery ? (
           <MusicGallery />
-        ) : isAnitaPreview ? (
-          <AnitaProceduralPreview />
         ) : (
           <>
             <About />
